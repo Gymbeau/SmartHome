@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SmartHome Appliance Reviews – Honest Appliance Buying Guides</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Honest reviews and simple buying guides for fridges, dishwashers, washers, dryers and more. Helping homeowners choose the right appliances without wasting money." />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-alt: #ffffff;
+      --accent: #ff6b35;
+      --accent-soft: #ffe3d4;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --border: #dddddd;
+      --max-width: 1100px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.06);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: var(--bg-alt);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo span.icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-top: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.1rem, 3vw, 2.8rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(255,107,53,0.35);
+    }
+
+    .btn-primary:hover {
+      background: #ff5a1b;
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .hero-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #f0f0f0;
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-card small {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      margin-top: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card li {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card li span.bullet {
+      margin-top: 0.2rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    section > p.section-intro {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      max-width: 34rem;
+    }
+
+    /* Categories */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #f0f0f0;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #f3f3f6;
+      color: var(--text-muted);
+    }
+
+    .card a.more-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Reviews list */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .review-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .review-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+
+    .review-snippet {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    /* How we review */
+    .how-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .list-clean {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .list-clean li {
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .list-clean li strong {
+      color: var(--text-main);
+    }
+
+    .callout {
+      background: #fffdf5;
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      border: 1px solid #f4e6bf;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* About / Contact */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .two-col p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-box {
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #f0f0f0;
+      font-size: 0.9rem;
+    }
+
+    .contact-box p {
+      margin-bottom: 0.4rem;
+    }
+
+    .small-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+      font-weight: 600;
+    }
+
+    /* Disclosure */
+    .disclosure {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: #f0f0f4;
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      border: 1px solid #e0e0e5;
+    }
+
+    footer {
+      border-top: 1px solid #e1e1e1;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      padding-bottom: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    footer a {
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .how-grid,
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <span class="icon">🏠</span>
+        <span>SmartHome Appliance Reviews</span>
+      </div>
+      <div class="nav-links">
+        <a href="#categories">Appliance Types</a>
+        <a href="#reviews">Latest Reviews</a>
+        <a href="#how">How We Review</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <div class="badge">New here? Start with our top picks 👇</div>
+        <h1>Find the Right Appliances for Your Home (Without Wasting Thousands)</h1>
+        <p>
+          We break down real-world performance, noise, energy use, and reliability so you can choose the
+          right fridge, dishwasher, washer, dryer, and more with confidence.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">
+            View Latest Appliance Reviews
+          </button>
+          <button class="btn-ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
+            Browse by Appliance Type
+          </button>
+        </div>
+        <p class="hero-meta">
+          Some links on this site are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you.
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <small>Featured Guide</small>
+        <h2>Best Starter Appliances for New Homeowners (2025)</h2>
+        <ul>
+          <li><span class="bullet">•</span> Quiet dishwashers for open-concept condos</li>
+          <li><span class="bullet">•</span> Reliable fridges that won’t wreck your hydro bill</li>
+          <li><span class="bullet">•</span> Washer/dryer sets that actually fit in tight laundry closets</li>
+        </ul>
+        <a class="more-link" href="#reviews">Read the guide &raquo;</a>
+        <p class="hero-tagline">
+          Built for Canadian & US homeowners who want practical, no-nonsense advice before spending big money.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories">
+      <h2>Shop by Appliance Type</h2>
+      <p class="section-intro">
+        Start with the category that matters most to you. Each section includes hands-on style reviews, simple
+        pros and cons, and direct links to check current prices, promos, and delivery options at major retailers.
+      </p>
+      <div class="categories">
+        <article class="card">
+          <h3>Fridges & Freezers</h3>
+          <p>French door, bottom-freezer, counter-depth, and apartment-sized fridges compared for real kitchens and condos.</p>
+          <div class="chip-row">
+            <span class="chip">Energy use</span>
+            <span class="chip">Noise</span>
+            <span class="chip">Capacity</span>
+          </div>
+          <a href="#reviews" class="more-link">See fridge reviews &raquo;</a>
+        </article>
+
+        <article class="card">
+          <h3>Washers & Dryers</h3>
+          <p>Stackable sets, front-load, and budget top-load machines ranked by cleaning performance and reliability.</p>
+          <div class="chip-row">
+            <span class="chip">Condos</span>
+            <span class="chip">Families</span>
+            <span class="chip">Small spaces</span>
+          </div>
+          <a href="#reviews" class="more-link">See washer/dryer reviews &raquo;</a>
+        </article>
+
+        <article class="card">
+          <h3>Dishwashers</h3>
+          <p>Quiet dishwashers that actually clean well, without turning your open-concept living room into a machine room.</p>
+          <div class="chip-row">
+            <span class="chip">&lt; 45 dBA</span>
+            <span class="chip">Sanitize cycles</span>
+            <span class="chip">3rd rack</span>
+          </div>
+          <a href="#reviews" class="more-link">See dishwasher reviews &raquo;</a>
+        </article>
+
+        <article class="card">
+          <h3>Ranges & Ovens</h3>
+          <p>Gas, electric, and induction ranges compared for everyday cooking, baking, and safety in busy households.</p>
+          <div class="chip-row">
+            <span class="chip">Induction</span>
+            <span class="chip">Air fry</span>
+            <span class="chip">Self-clean</span>
+          </div>
+          <a href="#reviews" class="more-link">See ranges &raquo;</a>
+        </article>
+
+        <article class="card">
+          <h3>Small Appliances</h3>
+          <p>Microwaves, air fryers, blenders and more. Which ones deserve counter space – and which are hype?</p>
+          <div class="chip-row">
+            <span class="chip">Air fryers</span>
+            <span class="chip">Microwaves</span>
+            <span class="chip">Coffee makers</span>
+          </div>
+          <a href="#reviews" class="more-link">See small appliances &raquo;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Latest Reviews -->
+    <section id="reviews">
+      <h2>Latest Appliance Reviews</h2>
+      <p class="section-intro">
+        These are example review blocks you can later turn into full articles. Replace the placeholders with real
+        models you find at Home Depot and link your affiliate URLs where indicated.
+      </p>
+
+      <div class="reviews-grid">
+        <!-- Review Card 1 -->
+        <article class="card">
+          <div class="review-meta">Fridge • 2025 Review</div>
+          <div class="review-title">Best French Door Fridge for Small Condos</div>
+          <p class="review-snippet">
+            Looking for a modern fridge that fits a narrow kitchen without giving up storage? We review a popular
+            counter-depth French door model and compare noise, energy use, and real usable space.
+          </p>
+          <a class="more-link" href="#">
+            Read full review & check price &raquo;
+          </a>
+          <!-- TODO: Replace "#" with your Home Depot affiliate URL for this specific fridge. -->
+        </article>
+
+        <!-- Review Card 2 -->
+        <article class="card">
+          <div class="review-meta">Dishwasher • 2025 Review</div>
+          <div class="review-title">Top 3 Quiet Dishwashers for Open-Concept Homes</div>
+          <p class="review-snippet">
+            If your kitchen opens into your living room, a noisy dishwasher can drive you crazy. We compare three
+            models rated under 45 dBA and explain which one offers the best cleaning for the price.
+          </p>
+          <a class="more-link" href="#">
+            Read full review & check price &raquo;
+          </a>
+        </article>
+
+        <!-- Review Card 3 -->
+        <article class="card">
+          <div class="review-meta">Washer & Dryer • 2025 Review</div>
+          <div class="review-title">Best Budget Stackable Washer/Dryer Set for New Owners</div>
+          <p class="review-snippet">
+            Tight closet, tight budget, but you still want decent cleaning performance. We break down a stackable set
+            that balances price, reliability, and energy use – perfect for a first home or condo.
+          </p>
+          <a class="more-link" href="#">
+            Read full review & check price &raquo;
+          </a>
+        </article>
+
+        <!-- Review Card 4 -->
+        <article class="card">
+          <div class="review-meta">Range • 2025 Review</div>
+          <div class="review-title">Gas vs Induction: Which Range Should You Buy?</div>
+          <p class="review-snippet">
+            We compare one popular gas and one induction range from Home Depot and walk through cooking performance,
+            safety, and running costs so you can decide which makes sense in your kitchen.
+          </p>
+          <a class="more-link" href="#">
+            Read full comparison & check prices &raquo;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- How We Review -->
+    <section id="how">
+      <h2>How We Review Appliances</h2>
+      <div class="how-grid">
+        <div>
+          <p class="section-intro">
+            Our goal is simple: give you the kind of straight-forward advice we’d want before spending thousands of
+            dollars on big appliances.
+          </p>
+          <ul class="list-clean">
+            <li>
+              <span>✅</span>
+              <span><strong>Performance first:</strong> Does it actually cool, clean, bake, or dry well in daily use – not just on paper.</span>
+            </li>
+            <li>
+              <span>✅</span>
+              <span><strong>Energy & running costs:</strong> We look at Energy Star ratings and estimated yearly costs so your hydro bill doesn’t explode.</span>
+            </li>
+            <li>
+              <span>✅</span>
+              <span><strong>Noise levels:</strong> Critical for small homes and condos where your kitchen shares space with your living room.</span>
+            </li>
+            <li>
+              <span>✅</span>
+              <span><strong>Reliability & warranty:</strong> We pay attention to brand reputation, warranty coverage, and recurring issues reported by owners.</span>
+            </li>
+            <li>
+              <span>✅</span>
+              <span><strong>Value for money:</strong> We’ll tell you when a cheaper model is “good enough” and when it’s worth spending more.</span>
+            </li>
+          </ul>
+        </div>
+        <aside class="callout">
+          <strong>About affiliate links</strong><br /><br />
+          Some of the links on this site are affiliate links, including links to retailers such as Home Depot.
+          If you click through and make a purchase, we may earn a small commission at no extra cost to you.
+          <br /><br />
+          This helps keep the site free and lets us keep creating guides, but it doesn’t change our opinions.
+          If we wouldn’t recommend an appliance to a friend or family member, we won’t recommend it here.
+        </aside>
+      </div>
+    </section>
+
+    <!-- About + Contact -->
+    <section id="about">
+      <h2>About SmartHome Appliance Reviews</h2>
+      <div class="two-col">
+        <div>
+          <p>
+            Buying a major appliance is stressful. You’re spending real money, you have to make sure it fits, and
+            once it’s installed, you’re stuck with it for years.
+          </p>
+          <p>
+            I created <strong>SmartHome Appliance Reviews</strong> to make those decisions less painful.
+            Instead of sifting through endless specs and marketing buzzwords, you get plain-language pros and cons,
+            clear “good fit / not a good fit” guidance, and direct links to check today’s price and delivery options.
+          </p>
+          <p>
+            The focus here is on <strong>real-world use</strong> for homeowners and condo owners – not just lab tests
+            or perfect showroom conditions.
+          </p>
+        </div>
+        <div id="contact">
+          <div class="contact-box">
+            <div class="small-label">Contact</div>
+            <p>
+              Have a question about a specific appliance or want a comparison between two models?
+            </p>
+            <p>
+              📧 Email: <strong>youremail@example.com</strong><br />
+              (Replace this with your real contact email.)
+            </p>
+            <p>
+              You can also send us your questions via social or link to this site from Pinterest, Instagram,
+              or your favourite platforms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclosure -->
+    <section aria-label="Disclosure">
+      <div class="disclosure">
+        <strong>Affiliate & Accuracy Disclaimer</strong><br />
+        This website contains affiliate links. If you click on a link and make a purchase, we may earn a small
+        commission at no additional cost to you. Product details, prices, and availability can change at any time.
+        Always check the retailer’s website (such as Home Depot) for the most up-to-date information, promotions,
+        and terms before purchasing.
+        <br /><br />
+        Information here is for general guidance only and does not replace manufacturer instructions or professional
+        installation advice.
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> SmartHome Appliance Reviews. All rights reserved.</span>
+      <span>
+        <a href="#top">Back to top</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    // Auto-update year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
